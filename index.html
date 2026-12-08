@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurix Sports — Live Football Streaming</title>
+  <meta name="description" content="Stream live football matches in HD. Premier League, La Liga, Champions League & more on Aurix Sports." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%2300e5ff'/%3E%3Cpath d='M50 20 L58 42 L80 42 L62 55 L70 78 L50 64 L30 78 L38 55 L20 42 L42 42 Z' fill='%230a0e1a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #0a0e1a; --bg-alt: #10152a; --card: #141a30; --border: rgba(255,255,255,0.08); --text: #ffffff; --muted: #8b95b5; --primary: #00e5ff; --accent: #7c3aed; --danger: #ff2d55; --radius: 16px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .header { position: sticky; top: 0; z-index: 100; background: rgba(10,14,26,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo-text { color: var(--primary); font-weight: 900; letter-spacing: 2px; font-size: 20px; }
+    .logo-text span { color: white; }
+    .nav { display: flex; gap: 28px; }
+    .nav-link { color: var(--muted); font-weight: 600; font-size: 14px; transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .btn { border: none; cursor: pointer; font-weight: 700; border-radius: 10px; padding: 10px 20px; font-size: 14px; transition: 0.2s; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-lg { padding: 14px 28px; font-size: 16px; }
+    .hero { position: relative; min-height: 400px; display: flex; align-items: center; text-align: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(circle at 20% 40%, rgba(0,229,255,0.2), transparent 50%), radial-gradient(circle at 80% 60%, rgba(124,58,237,0.25), transparent 50%), linear-gradient(135deg, #0a0e1a 0%, #10152a 100%); }
+    .hero-content { position: relative; z-index: 2; width: 100%; padding: 80px 24px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 900; margin-bottom: 16px; line-height: 1.1; }
+    .hero-meta { color: var(--muted); font-size: 16px; margin-bottom: 32px; }
+    .live-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,45,85,0.15); border: 1px solid rgba(255,45,85,0.4); color: #ff5c7c; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 800; letter-spacing: 1px; margin-bottom: 24px; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,45,85,0.7); } 50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(255,45,85,0); } }
+    .section { padding: 64px 0; }
+    .section-alt { background: var(--bg-alt); }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .section-head h2 { font-size: 28px; font-weight: 800; }
+    .match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .match-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: transform 0.2s; }
+    .match-card:hover { transform: translateY(-4px); border-color: rgba(0,229,255,0.4); }
+    .match-top { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .teams-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .team-block { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; }
+    .team-block img { width: 48px; height: 48px; object-fit: contain; }
+    .team-block span { font-size: 14px; font-weight: 600; text-align: center; }
+    .score-block { font-size: 24px; font-weight: 900; color: var(--primary); padding: 0 16px; }
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .video-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform 0.2s; }
+    .video-card:hover { transform: translateY(-4px); border-color: rgba(0,229,255,0.4); }
+    .video-card video { width: 100%; height: 220px; background: #000; object-fit: cover; }
+    .video-card h3 { padding: 16px; font-size: 15px; line-height: 1.4; font-weight: 700; }
+    .footer { background: #060912; padding: 32px 0; text-align: center; color: var(--muted); font-size: 14px; margin-top: 40px; border-top: 1px solid var(--border); }
+    .loading-text { color: var(--muted); padding: 20px; font-style: italic; }
+    .error-text { color: var(--danger); padding: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo"><div class="logo-text">AURIX <span>SPORTS</span></div></a>
+      <nav class="nav">
+        <a href="#live" class="nav-link active">Live</a>
+        <a href="#matches" class="nav-link">Matches</a>
+        <a href="#highlights" class="nav-link">Highlights</a>
+      </nav>
+      <div class="header-actions"><button class="btn btn-primary">Sign In</button></div>
+    </div>
+  </header>
+
+  <section class="hero" id="live">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <span class="live-badge"><span class="pulse"></span> LIVE NOW</span>
+      <h1>Experience Football <br> Like Never Before</h1>
+      <p class="hero-meta">Real-time scores, standings, and exclusive highlights.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="document.getElementById('matches').scrollIntoView({behavior: 'smooth'})">Explore Matches</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="matches">
+    <div class="container">
+      <div class="section-head"><h2>Today's Matches</h2></div>
+      <div class="match-grid" id="match-container"><p class="loading-text">Connecting to live feed...</p></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="highlights">
+    <div class="container">
+      <div class="section-head"><h2>Latest Highlights</h2></div>
+      <div class="news-grid" id="highlights-container"><p class="loading-text">Loading videos...</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">© 2025 Aurix Sports. Powered by Highlightly API.</div>
+  </footer>
+
+  <script>
+    const API_KEY = 'ecaa2e30-2e51-4e25-8a31-b96818838fbe';
+    const API_HOST = 'football-highlights-api.p.rapidapi.com';
+    const API_BASE = `https://${API_HOST}`;
+    const headers = { 'x-rapidapi-key': API_KEY, 'x-rapidapi-host': API_HOST };
+
+    async function fetchMatches() {
+      const container = document.getElementById('match-container');
+      try {
+        const today = new Date().toISOString().split('T')[0];
+        const response = await fetch(`${API_BASE}/matches?date=${today}`, { headers });
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        const matches = data.data || data.matches || data.response || []; 
+        if (matches.length === 0) {
+          container.innerHTML = '<p class="loading-text">No matches scheduled for today.</p>';
+          return;
+        }
+        container.innerHTML = matches.slice(0, 6).map(match => {
+          const homeTeam = match.homeTeam?.name || match.home?.name || 'Home';
+          const awayTeam = match.awayTeam?.name || match.away?.name || 'Away';
+          const homeLogo = match.homeTeam?.logo || match.home?.logo || '';
+          const awayLogo = match.awayTeam?.logo || match.away?.logo || '';
+          const homeScore = match.homeScore ?? match.goals?.home ?? 0;
+          const awayScore = match.awayScore ?? match.goals?.away ?? 0;
+          const league = match.league?.name || match.competition?.name || 'Football';
+          const status = match.status || 'Scheduled';
+          return `
+            <article class="match-card">
+              <div class="match-top">
+                <span>${league}</span>
+                <span style="color: ${status.toLowerCase() === 'live' ? 'var(--danger)' : 'var(--muted)'}">${status}</span>
+              </div>
+              <div class="teams-row">
+                <div class="team-block">
+                  <img src="${homeLogo}" alt="${homeTeam}" onerror="this.style.display='none'">
+                  <span>${homeTeam}</span>
+                </div>
+                <div class="score-block">${homeScore} - ${awayScore}</div>
+                <div class="team-block">
+                  <img src="${awayLogo}" alt="${awayTeam}" onerror="this.style.display='none'">
+                  <span>${awayTeam}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } catch (error) {
+        container.innerHTML = `<p class="error-text">Failed to load matches. API limit reached or key invalid.</p>`;
+      }
+    }
+
+    async function fetchHighlights() {
+      const container = document.getElementById('highlights-container');
+      try {
+        const response = await fetch(`${API_BASE}/highlights?limit=6`, { headers });
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        const highlights = data.data || data.highlights || data.response || [];
+        if (highlights.length === 0) {
+          container.innerHTML = '<p class="loading-text">No highlights available right now.</p>';
+          return;
+        }
+        container.innerHTML = highlights.slice(0, 6).map(item => {
+          const videoUrl = item.url || item.videoUrl || item.embed || ''; 
+          const title = item.title || item.matchName || 'Football Highlight';
+          const isDirectVideo = videoUrl.includes('.mp4') || videoUrl.includes('.m3u8');
+          return `
+            <article class="video-card">
+              ${isDirectVideo 
+                ? `<video controls preload="metadata"><source src="${videoUrl}" type="video/mp4"></video>` 
+                : `<div style="height:220px; display:flex; align-items:center; justify-content:center; background:#000; color:var(--muted); text-align:center; padding:20px;">Video format not supported directly. <br><br> <a href="${videoUrl}" target="_blank" style="color:var(--primary); text-decoration:underline;">Watch External Link</a></div>`
+              }
+              <h3>${title}</h3>
+            </article>
+          `;
+        }).join('');
+      } catch (error) {
+        container.innerHTML = `<p class="error-text">Failed to load highlights.</p>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchMatches();
+      fetchHighlights();
+    });
+  </script>
+</body>
+</html>
